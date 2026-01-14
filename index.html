@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Google</title>
+    <style>
+        /* General Styling and Dark Mode Theme */
+        body {
+            background-color: #1c1c1c; /* Very Dark Gray/Black Background */
+            color: #bdc1c6; /* Light Gray text for dark mode */
+            font-family: 'Google Sans', Arial, sans-serif; /* Attempting Google Sans, with Arial as fallback */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            height: 98vh; 
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- Icon Styling --- */
+        .icon-svg {
+            fill: #9aa0a6; /* Default icon color */
+            width: 20px;
+            height: 20px;
+            vertical-align: middle;
+        }
+        .header .profile-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #4285F4; /* Blue circle */
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            margin-left: 5px;
+            border: 1px solid #bdc1c6; /* Thin white border around circle */
+        }
+        /* Specific header icon colors if needed */
+        .header .icon-svg {
+             fill: #bdc1c6; /* Lighter color for header icons */
+        }
+        .ai-mode-button .icon-svg {
+            fill: #8ab4f8; /* Specific blue for AI mode icon */
+            width: 16px;
+            height: 16px;
+            margin-right: 5px;
+        }
+        .ai-promotion .icon-svg {
+            fill: #8ab4f8; /* Specific blue for AI promotion icon */
+            width: 18px;
+            height: 18px;
+            margin-right: 5px;
+        }
+
+        /* Header (Top Right) */
+        .header {
+            width: 100%;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            box-sizing: border-box;
+            font-size: 13px;
+        }
+        .header a {
+            margin-left: 15px;
+            color: #bdc1c6;
+            text-decoration: none;
+        }
+        .header .apps-icon-container,
+        .header .lab-icon-container {
+            margin: 0 15px;
+            cursor: pointer;
+            display: flex; /* To vertically align SVG */
+            align-items: center;
+        }
+
+
+        /* Main Content (Center Area) */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-grow: 1;
+            justify-content: center;
+            padding-bottom: 150px; 
+            width: 100%;
+        }
+
+        /* Logo */
+        .logo {
+            font-size: 92px;
+            font-weight: bold;
+            color: white; /* White text for the dark mode logo */
+            margin-bottom: 25px;
+            letter-spacing: -2px; 
+            /* For a real Google page, this would be an SVG image */
+            /* filter: invert(100%); /* If using a light mode Google logo PNG */
+        }
+
+        /* Search Bar */
+        .search-container {
+            width: 580px;
+            max-width: 90%;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            border: 1px solid #5f6368; /* Darker border than light mode */
+            border-radius: 24px;
+            background-color: #303134; /* Dark gray input background */
+            box-shadow: none; 
+            transition: box-shadow 0.3s;
+        }
+        
+        .search-container:hover {
+             border: 1px solid #5f6368;
+             box-shadow: 0 1px 6px 0 rgba(23,23,23,.25); 
+        }
+
+        .search-input {
+            flex-grow: 1;
+            height: 34px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            padding: 0 15px;
+            background: transparent;
+            color: #bdc1c6;
+        }
+
+        /* Search Bar Icons Containers */
+        .search-container .icon-wrapper {
+            padding: 0 10px;
+            display: flex; /* To center SVG vertically */
+            align-items: center;
+            cursor: pointer;
+        }
+        .ai-mode-button {
+            background-color: #3c4043;
+            border: 1px solid #5f6368;
+            border-radius: 20px;
+            color: #8ab4f8; 
+            font-size: 14px;
+            padding: 8px 15px;
+            margin-right: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            white-space: nowrap; /* Prevent text wrapping */
+        }
+
+        /* Buttons */
+        .buttons {
+            margin-top: 30px;
+        }
+        .buttons button {
+            background-color: #303134;
+            border: 1px solid #303134;
+            border-radius: 4px;
+            color: #bdc1c6;
+            font-size: 14px;
+            padding: 10px 15px;
+            margin: 11px 4px;
+            cursor: pointer;
+            outline: none;
+        }
+        .buttons button:hover {
+            border: 1px solid #5f6368;
+        }
+
+        /* Language and Footer */
+        .language-offer {
+            margin-top: 20px;
+            font-size: 13px;
+        }
+        .language-offer a {
+            color: #8ab4f8; 
+            text-decoration: none;
+        }
+
+        .country-location {
+            width: 100%;
+            background-color: #202124; 
+            padding: 15px 30px;
+            font-size: 15px;
+            color: #9aa0a6;
+            box-sizing: border-box;
+            border-bottom: 1px solid #3c4043; 
+        }
+
+        .ai-promotion {
+            width: 100%;
+            background-color: #202124;
+            padding: 15px 30px 15px 30px; 
+            font-size: 13px;
+            color: #8ab4f8; 
+            text-align: center;
+            display: flex; /* For SVG alignment */
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .footer-links {
+            width: 100%;
+            background-color: #202124; 
+            padding: 15px 30px;
+            font-size: 13px;
+            color: #9aa0a6;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: space-between;
+        }
+        .footer-links div {
+            display: flex;
+        }
+        .footer-links a {
+            margin: 0 10px;
+            color: #9aa0a6;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <a href="#">Gmail</a>
+        <a href="#">Images</a>
+        <span class="lab-icon-container">
+            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm-2 18h-2v-2h2v2zm0-4h-2V7h2v9zm6-9h-5V3.5L18.5 9z"></path></svg>
+        </span>
+        <span class="apps-icon-container">
+            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4z"></path></svg>
+        </span>
+        <div class="profile-circle">O</div>
+    </div>
+
+    <div class="main-content">
+        <div class="logo">Nwagboso</div>
+        
+        <div class="search-container">
+            <span class="icon-wrapper">
+                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path></svg>
+            </span>
+            <input type="text" class="search-input" value="" placeholder="">
+            <span class="icon-wrapper">
+                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3.53-2.64 6.4-6.3 6.7V22h-1.4c-1.66 0-3-.67-3-2V17h-2v3c0 2.76 2.24 5 5 5h4c2.76 0 5-2.24 5-5v-3c-.64-.3-1.3-.49-2-.49z"></path></svg>
+            </span>
+            <span class="icon-wrapper">
+                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M20 5h-3.17L15 3H9L7.17 5H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 14H4V7h4.05l1.83-2h4.24l1.83 2H20v12zM12 9c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0 8c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"></path></svg>
+            </span>
+            <button class="ai-mode-button">
+                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.03l-1.41-1.41-1.41 1.41c-2.02-2.02-2.02-5.3 0-7.32l1.41-1.41 1.41 1.41 1.41-1.41c-2.02-2.02-5.3-2.02-7.32 0l-1.41 1.41 1.41 1.41c2.02 2.02 2.02 5.3 0 7.32zm-.71-7.07c.39-.39.39-1.02 0-1.41l-.71-.71c-.39-.39-1.02-.39-1.41 0l-.71.71c-.39.39-.39 1.02 0 1.41l.71.71c.39.39 1.02.39 1.41 0z"></path></svg>
+                AI Mode
+            </button>
+        </div>
+
+        <div class="buttons">
+            <button>Google Search</button>
+            <button>I'm Feeling Lucky</button>
+        </div>
+
+        <div class="language-offer">
+            Google offered in: <a href="#">Hausa</a> <a href="#">Igbo</a> <a href="#">Èdè Yorùbá</a> <a href="#">Nigerian Pidgin</a>
+        </div>
+    </div>
+
+    <div class="country-location">
+        Nigeria
+    </div>
+
+    <div class="ai-promotion">
+        <svg class="icon-svg" viewBox="0 0 24 24" style="fill: #8ab4f8; margin-right: 8px;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.92V15.5h2v4.42c-1.23-.28-2.37-.8-3-1.5zM18.3 16.3c-.66-.9-1.63-1.57-2.73-1.93l.35-3.35c1.1.36 2.07 1.03 2.73 1.93.81 1.12.87 2.12.87 2.12zM5.7 16.3c.66-.9 1.63-1.57 2.73-1.93L8.08 11c-1.1.36-2.07 1.03-2.73 1.93-.81 1.12-.87 2.12-.87 2.12zM12 4.14c-1.09 0-2.15.22-3.13.62L8.5 7.5l.08-.23c.31-1.09.84-2.11 1.6-2.88.76-.76 1.79-1.29 2.88-1.6l-.23.08L12 4.14zM16 11H8V9h8v2zm-2.47-6.87c.76.76 1.29 1.79 1.6 2.88L14.7 9H16v2h-2.11L13.84 5.27c-.98-.4-2.04-.62-3.13-.62L12 4.14l.08.23c.31 1.09.84 2.11 1.6 2.88z"></path></svg>
+        Applying AI towards science and the environment
+    </div>
+
+    <div class="footer-links">
+        <div>
+            <a href="#">About</a>
+            <a href="#">Advertising</a>
+            <a href="#">Business</a>
+            <a href="#">How Search works</a>
+        </div>
+        <div>
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Settings</a>
+        </div>
+    </div>
+
+</body>
+</html>
